@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Un pequeño detalle en esta Navidad</title>
+
+<style>
+:root {
+  --navy: #071a35;
+  --navy2: #102b4d;
+  --gold: #e8b65e;
+  --cream: #fff0d4;
+  --red: #d94b50;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #193c60 0%, var(--navy) 65%);
+  color: var(--cream);
+  font-family: Georgia, serif;
+  text-align: center;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 28px 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1 {
+  color: var(--gold);
+  font-size: clamp(2.2rem, 9vw, 3.5rem);
+  line-height: 1.08;
+  margin: 12px 0 20px;
+}
+
+h2 {
+  color: var(--gold);
+  font-size: 2rem;
+}
+
+p {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+button {
+  border: 2px solid #ffe0a0;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #ffdb91, #d99539);
+  color: #17243a;
+  padding: 15px 28px;
+  font-size: 1.05rem;
+  font-weight: bold;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px #0007;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.subtitle {
+  max-width: 340px;
+  font-size: 1.2rem;
+}
+
+.gift {
+  font-size: 4.5rem;
+  margin-bottom: 10px;
+}
+
+.stars {
+  color: var(--gold);
+  letter-spacing: 12px;
+  font-size: 1.5rem;
+  margin: 12px;
+}
+
+.small {
+  font-size: .95rem;
+  opacity: .85;
+}
+
+/* JUEGO NIVEL 1 */
+
+#gameScreen {
+  padding: 0;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hud {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 15px 8px;
+  background: #06152b;
+  border-bottom: 2px solid var(--gold);
+  font-size: 1.05rem;
+  z-index: 5;
+}
+
+#gameArea {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 20% 20%, #315477 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 35%, #e8c78b 0 1px, transparent 2px),
+    linear-gradient(#102b4d, #071a35);
+  background-size: 70px 80px, 110px 100px, auto;
+}
+
+#gameArea::after {
+  content: "✦       ✧          ✦       ✧";
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  color: #e8b65e;
+  opacity: .6;
+  pointer-events: none;
+}
+
+#basket {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.3rem;
+  z-index: 3;
+  user-select: none;
+}
+
+.falling {
+  position: absolute;
+  top: -90px;
+  width: 65px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #fff8e9;
+  border: 2px solid var(--gold);
+  box-shadow: 0 3px 12px #0007;
+  z-index: 2;
+  font-size: 2.8rem;
+  user-select: none;
+}
+
+.bad-falling {
+  background: #fff8e9;
+  border: 2px solid #d94b50;
+}
+
+#gameHint {
+  width: 100%;
+  padding: 9px;
+  color: var(--cream);
+  background: #06152b;
+  font-size: .9rem;
+  border-top: 1px solid var(--gold);
+}
+
+.lives {
+  color: #ff6b72;
+  letter-spacing: 3px;
+}
+
+/* NIVEL 2: CUESTIONARIO */
+
+#quizScreen {
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  justify-content: flex-start;
+  padding: 24px 20px 40px;
+}
+
+.quiz-container {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  flex-shrink: 0;
+}
+
+.quiz-progress {
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.quiz-card {
+  width: 100%;
+  padding: 22px 18px;
+  border: 1px solid #e8b65e88;
+  border-radius: 20px;
+  background: #0c2341cc;
+  box-shadow: 0 5px 20px #0005;
+}
+
+.quiz-question {
+  color: var(--cream);
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 10px 0 24px;
+}
+
+.answer-button {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 15px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: #173655;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  font-weight: normal;
+  line-height: 1.4;
+  box-shadow: none;
+}
+
+.answer-button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.answer-button.correct {
+  background: #24533f;
+  border-color: #8bd3a5;
+  color: #eaffef;
+}
+
+.answer-button.incorrect {
+  background: #642f39;
+  border-color: #ff9292;
+  color: #fff0f0;
+}
+
+#quizFeedback {
+  display: none;
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 14px;
+  background: #071a35;
+  border: 1px solid var(--gold);
+  color: var(--cream);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+#quizFeedback.visible {
+  display: block;
+}
+
+#quizNextButton {
+  display: none;
+  margin-bottom: 5px;
+}
+
+#quizNextButton.visible {
+  display: inline-block;
+}
+
+/* FINAL NIVEL 2 */
+
+#quizCompleteScreen {
+  padding: 28px 20px;
+}
+  /* NIVEL 3: MEMORY */
+
+#memoryScreen {
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  justify-content: flex-start;
+  padding: 24px 20px 40px;
+}
+.memory-container {
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+  margin: 25px auto;
+}
+
+.memory-card {
+  aspect-ratio: 1 / 1;
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  background: #173655;
+  color: var(--cream);
+  font-size: 2.7rem;
+  box-shadow: 0 4px 12px #0006;
+  margin: 0;
+  padding: 5px;
+}
+
+.memory-card.matched {
+  background: #24533f;
+  border-color: #8bd3a5;
+}
+
+.memory-card:disabled {
+  opacity: 1;
+}
+
+#memoryMessage {
+  display: none;
+  width: 100%;
+  padding: 18px;
+  margin-top: 15px;
+  border: 1px solid var(--gold);
+  border-radius: 16px;
+  background: #0c2341;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+#memoryMessage.visible {
+  display: block;
+}
+  /* NIVEL 4: CARTA FINAL */
+
+#level4Screen {
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  justify-content: flex-start;
+  padding: 28px 20px 50px;
+}
+
+.letter-container {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
+
+.letter-content {
+  width: 100%;
+  min-height: 400px;
+  margin-top: 25px;
+  padding: 25px 22px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: #fff0d4;
+  color: #17243a;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  text-align: left;
+  white-space: pre-wrap;
+  box-shadow: 0 5px 20px #0005;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+<section id="homeScreen" class="screen active">
+  <div class="stars">✦ ✧ ✦</div>
+  <div class="gift">🎁</div>
+  <h1>Un pequeño detalle<br>en esta Navidad</h1>
+  <div class="stars">──── ✦ ────</div>
+  <p class="subtitle">
+    Tres pequeños retos.<br>
+    Una historia.<br>
+    Un regalo preparado especialmente para ti.
+  </p>
+  <button onclick="startIntro()">COMENZAR LA AVENTURA</button>
+</section>
+
+<!-- INTRODUCCIÓN -->
+<section id="introScreen" class="screen">
+  <div class="gift">✨</div>
+  <h2 id="introTitle">NIVEL 1</h2>
+  <p id="introDescription">Un pequeño reto para empezar...</p>
+</section>
+
+<!-- INSTRUCCIONES NIVEL 1 -->
+<section id="instructionsScreen" class="screen">
+  <div class="gift">🧺</div>
+  <h2>¡A recoger!</h2>
+  <p>
+    Arrastra la cestita de izquierda a derecha.<br><br>
+    Recoge las cosas que le gustan a Natalia y evita las cacas.<br><br>
+    Tienes 3 vidas. ¡Muchísima suerte!
+  </p>
+  <button onclick="startGame()">¡VAMOS ALLÁ!</button>
+</section>
+
+<!-- JUEGO NIVEL 1 -->
+<section id="gameScreen" class="screen">
+  <div class="hud">
+    <span>⭐ <strong id="score">0</strong>/10</span>
+    <span>VIDAS: <strong class="lives" id="lives">❤️❤️❤️</strong></span>
+  </div>
+
+  <div id="gameArea">
+    <div id="basket">🧺</div>
+  </div>
+
+  <div id="gameHint">Desliza el dedo para mover la cestita</div>
+</section>
+
+<!-- VICTORIA NIVEL 1 -->
+<section id="winScreen" class="screen">
+  <div class="gift">🌟</div>
+  <h1>¡Lo has conseguido!</h1>
+  <p>Has reunido todos los objetos.</p>
+  <p>¡Enhorabuena!</p>
+  <button onclick="continueGame()">CONTINUAR</button>
+</section>
+
+<!-- DERROTA NIVEL 1 -->
+<section id="loseScreen" class="screen">
+  <div class="gift">💔</div>
+  <h1>¡No te rindas!</h1>
+  <p>Se han acabado las tres vidas.</p>
+  <button onclick="startGame()">VOLVER A INTENTARLO</button>
+</section>
+
+<!-- NIVEL 2: PREGUNTAS -->
+<section id="quizScreen" class="screen">
+  <div class="quiz-container">
+
+    <div class="stars">✦ ✧ ✦</div>
+    <h2>Un poquito de nuestra historia</h2>
+    <p class="small">NIVEL 2</p>
+
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quizProgress">
+        PREGUNTA 1 DE 4
+      </div>
+
+      <h3 class="quiz-question" id="quizQuestion"></h3>
+
+      <div id="quizAnswers"></div>
+
+      <div id="quizFeedback"></div>
+
+      <button id="quizNextButton" onclick="nextQuestion()">
+        SIGUIENTE
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- NIVEL 2 COMPLETADO -->
+<section id="quizCompleteScreen" class="screen">
+  <div class="stars">✦ ✧ ✦</div>
+  <div class="gift">💛</div>
+  <h1>¡Nivel 2 completado!</h1>
+  <p>Has recordado un montón de momentos de nuestra historia.</p>
+  <p>Y todavía queda una última aventura...</p>
+  <button onclick="continueToLevel3()">CONTINUAR</button>
+</section>
+<!-- NIVEL 3: MEMORY -->
+<section id="memoryScreen" class="screen">
+  <div class="memory-container">
+    <div class="stars">✦ ✧ ✦</div>
+    <h2>Un recuerdo para cada pareja</h2>
+    <p class="small">NIVEL 3 · Encuentra las tres parejas</p>
+
+    <div class="memory-grid" id="memoryGrid"></div>
+
+    <div id="memoryMessage">
+      <p id="memoryMessageText"></p>
+      <button onclick="continueMemory()">CONTINUAR</button>
+    </div>
+  </div>
+</section>
+
+<!-- NIVEL 4: CARTA FINAL -->
+<section id="level4Screen" class="screen">
+  <div class="letter-container">
+    <div class="stars">✦ ✧ ✦</div>
+    <div class="gift">💌</div>
+    <h1>Un último detalle...</h1>
+
+    <div class="letter-content">
+      Natalia: he hecho este juego para decirte algo que no te digo lo suficiente. Me encanta cada risa, cada abrazo y cada día normal que contigo se vuelve especial. Siento que la situación actual esté como está y te juro que estoy tratando de remediarlo. Brindo por esta Navidad y por todo lo que nos queda por vivir juntos. Siento mucho lo que te he hecho sufrir y la de veces que te has sentido agobiada o avergonzada por mi culpa. Eres mi persona favorita. Y espero que cuando volvamos a vernos tratemos de seguir adelante con lo nuestro, juntos. Ojalá puedas perdonarme, es lo que más ansío en estos momentos, quiero pensar que todo esto son baches por los que tenemos que pasar y ahora se han juntado muchas cosas que desde un momento algunas no se hablaron. solamente te quiero a ti y quiero estar contigo. Te amo mi niña. PD: aun asi tu regalo de navidad te esta esperando en la resi cuando volvamos que ya lo tengo tambien.
+    </div>
+
+    <div class="stars">✦ ✧ ✦</div>
+  </div>
+</section>
+<script>
+
+/* OBJETOS BUENOS NIVEL 1 */
+
+const goodObjects = [
+  "💿",
+  "📖",
+  "🌍",
+  "🟣",
+  "👩🏼‍🎤",
+  "🎬"
+];
+
+let goodObjectBag = [];
+let lastGoodObject = null;
+
+function nextGoodObject() {
+  if (goodObjectBag.length === 0) {
+
+    goodObjectBag = [...goodObjects];
+
+    for (let i = goodObjectBag.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [goodObjectBag[i], goodObjectBag[j]] =
+      [goodObjectBag[j], goodObjectBag[i]];
+    }
+
+    if (
+      goodObjectBag.length > 1 &&
+      goodObjectBag[goodObjectBag.length - 1] === lastGoodObject
+    ) {
+      [goodObjectBag[0], goodObjectBag[goodObjectBag.length - 1]] =
+      [goodObjectBag[goodObjectBag.length - 1], goodObjectBag[0]];
+    }
+  }
+
+  const next = goodObjectBag.pop();
+  lastGoodObject = next;
+
+  return next;
+}
+
+/* OBJETO MALO: PROBABILIDAD DEL 30 % */
+
+const BAD_EMOJI = "💩";
+const BAD_CHANCE = 0.30;
+
+let score = 0;
+let lives = 3;
+let running = false;
+let basketX = 0;
+let spawnTimer = null;
+let gameLoop = null;
+let lastTime = 0;
+let objects = [];
+
+const screens = document.querySelectorAll(".screen");
+const gameArea = document.getElementById("gameArea");
+const basket = document.getElementById("basket");
+
+/* CAMBIO DE PANTALLAS */
+
+function showScreen(id) {
+  screens.forEach(screen => screen.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function startIntro() {
+  showScreen("introScreen");
+
+  document.getElementById("introTitle").textContent = "NIVEL 1";
+  document.getElementById("introDescription").textContent =
+    "Un pequeño reto para empezar...";
+
+  setTimeout(() => {
+    if (!document.getElementById("introScreen").classList.contains("active")) return;
+    showScreen("instructionsScreen");
+  }, 2500);
+}
+
+/* NIVEL 1: JUEGO DE LA CESTITA */
+
+function startGame() {
+  stopGame();
+
+  score = 0;
+  lives = 3;
+  objects = [];
+  running = true;
+
+  goodObjectBag = [];
+  lastGoodObject = null;
+
+  document.getElementById("score").textContent = score;
+  updateLives();
+
+  gameArea.querySelectorAll(".falling").forEach(el => el.remove());
+
+  showScreen("gameScreen");
+
+  basketX = (gameArea.clientWidth - basket.offsetWidth) / 2;
+  updateBasket();
+
+  lastTime = performance.now();
+
+  spawnTimer = setInterval(createFallingObject, 650);
+  gameLoop = requestAnimationFrame(updateGame);
+}
+
+function updateLives() {
+  document.getElementById("lives").textContent =
+    "❤️".repeat(lives) + "🖤".repeat(3 - lives);
+}
+
+function updateBasket() {
+  const max = gameArea.clientWidth - basket.offsetWidth;
+  basketX = Math.max(0, Math.min(max, basketX));
+  basket.style.left = basketX + "px";
+  basket.style.transform = "none";
+}
+
+function moveBasket(clientX) {
+  if (!running) return;
+
+  const rect = gameArea.getBoundingClientRect();
+  basketX = clientX - rect.left - basket.offsetWidth / 2;
+  updateBasket();
+}
+
+gameArea.addEventListener("pointerdown", event => {
+  if (!running) return;
+  gameArea.setPointerCapture(event.pointerId);
+  moveBasket(event.clientX);
+});
+
+gameArea.addEventListener("pointermove", event => {
+  if (!running) return;
+
+  if (event.buttons === 1 || event.pointerType === "touch") {
+    moveBasket(event.clientX);
+  }
+});
+
+/* CREAR OBJETOS QUE CAEN */
+
+function createFallingObject() {
+  if (!running) return;
+
+  const isBad = Math.random() < BAD_CHANCE;
+
+  const element = document.createElement("div");
+  element.className = "falling";
+
+  if (isBad) {
+    element.classList.add("bad-falling");
+    element.textContent = BAD_EMOJI;
+  } else {
+    element.textContent = nextGoodObject();
+  }
+
+  gameArea.appendChild(element);
+
+  const maxX = Math.max(0, gameArea.clientWidth - 65);
+  const x = Math.random() * maxX;
+
+  element.style.left = x + "px";
+
+  objects.push({
+    element,
+    x,
+    y: -80,
+    speed: 150 + Math.random() * 100,
+    bad: isBad
+  });
+}
+
+/* MOVIMIENTO Y COLISIONES */
+
+function updateGame(now) {
+  if (!running) return;
+
+  const delta = Math.min((now - lastTime) / 1000, 0.04);
+  lastTime = now;
+
+  const basketTop =
+    gameArea.clientHeight - basket.offsetHeight - 18;
+
+  const basketLeft = basketX;
+  const basketRight = basketX + basket.offsetWidth;
+
+  for (let i = objects.length - 1; i >= 0; i--) {
+    const obj = objects[i];
+
+    obj.y += obj.speed * delta;
+    obj.element.style.top = obj.y + "px";
+
+    const overlaps =
+      obj.y + 60 >= basketTop &&
+      obj.y <= basketTop + basket.offsetHeight &&
+      obj.x + 60 >= basketLeft &&
+      obj.x <= basketRight;
+
+    if (overlaps) {
+      if (obj.bad) {
+        lives--;
+        updateLives();
+
+        if (lives <= 0) {
+          finishGame(false);
+          return;
+        }
+      } else {
+        score++;
+        document.getElementById("score").textContent = score;
+
+        if (score >= 10) {
+          finishGame(true);
+          return;
+        }
+      }
+
+      obj.element.remove();
+      objects.splice(i, 1);
+      continue;
+    }
+
+    if (obj.y > gameArea.clientHeight) {
+      obj.element.remove();
+      objects.splice(i, 1);
+    }
+  }
+
+  gameLoop = requestAnimationFrame(updateGame);
+}
+
+function finishGame(won) {
+  stopGame();
+  showScreen(won ? "winScreen" : "loseScreen");
+}
+
+function stopGame() {
+  running = false;
+
+  if (spawnTimer) {
+    clearInterval(spawnTimer);
+    spawnTimer = null;
+  }
+
+  if (gameLoop) {
+    cancelAnimationFrame(gameLoop);
+    gameLoop = null;
+  }
+
+  objects.forEach(obj => obj.element.remove());
+  objects = [];
+}
+
+/* NIVEL 2: CUESTIONARIO */
+
+const quizQuestions = [
+
+  {
+    question: "¿Cuál fue la primera película que Fran y Natalia vieron juntos?",
+    answers: [
+      "En un lugar de la manga, de Manolo Escobar",
+      "Diez razones para odiarte",
+      "Dirty Dancing"
+    ],
+    correct: [0],
+    feedback: [
+      "¡Exacto! La primera película que visteis juntos fue En un lugar de la manga, de Manolo Escobar."
+    ]
+  },
+
+  {
+    question: "¿Cuál se podría decir que fue la primera cita que tuvimos?",
+    answers: [
+      "Un día que Natalia acompañó a Fran a comprar vinilos y terminaron en el bar de Eric tomando algo.",
+      "El día que Fran se declaró a Natalia aun estando Adriana presente.",
+      "El día que fuimos a la Feria del Corpus tras la liada de Fran en las Cruces, cuando consiguió el toro."
+    ],
+    correct: [0, 1],
+    feedback: [
+      "Sí, bueno, a ver, todavía éramos amigos, pero no sé, es la primera vez que salimos juntos.",
+      "Sí, bueno, se podría decir que está, pero yo considero más acorde la de cuando fuimos al bar de Eric.",
+      "La opción más acertada es la del bar de Eric: Natalia acompañó a Fran a comprar vinilos y terminasteis tomando algo juntos. Aunque todavía erais amigos, fue la primera vez que salisteis juntos."
+    ]
+  },
+
+  {
+    question: "¿Qué día se podría decir que empezó lo nuestro extraoficialmente?",
+    answers: [
+      "29 de enero de 2026",
+      "20 de diciembre de 2025",
+      "12 de junio de 2026"
+    ],
+    correct: [0],
+    feedback: [
+      "¡Muy bien! El día que empezó lo vuestro extraoficialmente fue el 29 de enero de 2026."
+    ]
+  },
+
+  {
+    question: "¿Cuál es la primera canción con la que coincidimos ambos dos?",
+    answers: [
+      "Are You Gonna Be My Girl, de Jet",
+      "It's My Life, de Bon Jovi",
+      "Can't Take My Eyes Off You, de Frankie Valli"
+    ],
+    correct: [0],
+    feedback: [
+      "¡Correcto! Nuestra primera coincidencia musical fue Are You Gonna Be My Girl, de Jet."
+    ]
+  }
+
+];
+
+let currentQuestion = 0;
+let questionAnswered = false;
+
+const retryMessage =
+  "No, hombre, no. Piensa un poco, hija mía.";
+
+function startQuiz() {
+  currentQuestion = 0;
+  questionAnswered = false;
+
+  showScreen("quizScreen");
+  renderQuestion();
+
+  // Volver al principio al iniciar el cuestionario.
+  document.getElementById("quizScreen").scrollTop = 0;
+}
+
+function renderQuestion() {
+  const question = quizQuestions[currentQuestion];
+
+  questionAnswered = false;
+
+  document.getElementById("quizProgress").textContent =
+    "PREGUNTA " + (currentQuestion + 1) + " DE " + quizQuestions.length;
+
+  document.getElementById("quizQuestion").textContent =
+    question.question;
+
+  const answersContainer = document.getElementById("quizAnswers");
+  answersContainer.innerHTML = "";
+
+  const feedback = document.getElementById("quizFeedback");
+  feedback.textContent = "";
+  feedback.classList.remove("visible");
+
+  const nextButton = document.getElementById("quizNextButton");
+  nextButton.classList.remove("visible");
+
+  question.answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+
+    button.className = "answer-button";
+    button.textContent = answer;
+
+    button.addEventListener("click", () => {
+      selectAnswer(index);
+    });
+
+    answersContainer.appendChild(button);
+  });
+
+  // Mostrar la nueva pregunta desde arriba.
+  document.getElementById("quizScreen").scrollTop = 0;
+}
+
+function selectAnswer(selectedIndex) {
+  if (questionAnswered) return;
+
+  const question = quizQuestions[currentQuestion];
+  const buttons = document.querySelectorAll(".answer-button");
+
+  const isCorrect = question.correct.includes(selectedIndex);
+
+  const feedback = document.getElementById("quizFeedback");
+  const nextButton = document.getElementById("quizNextButton");
+
+  /*
+    PREGUNTAS 1, 3 Y 4:
+    Si la respuesta es incorrecta, se muestra el mensaje
+    y se permite volver a intentarlo.
+    No se puede avanzar hasta acertar.
+  */
+
+  if (currentQuestion !== 1 && !isCorrect) {
+
+    buttons[selectedIndex].classList.add("incorrect");
+
+    feedback.textContent = retryMessage;
+    feedback.classList.add("visible");
+
+    questionAnswered = false;
+    nextButton.classList.remove("visible");
+
+    return;
+  }
+
+  /*
+    PREGUNTA 2:
+    Mantiene el comportamiento original.
+    Sus tres respuestas permiten avanzar y muestran
+    el mensaje correspondiente.
+  */
+
+  questionAnswered = true;
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (question.correct.includes(index)) {
+      button.classList.add("correct");
+    }
+  });
+
+  if (!isCorrect) {
+    buttons[selectedIndex].classList.add("incorrect");
+  }
+
+  feedback.textContent = question.feedback[selectedIndex];
+  feedback.classList.add("visible");
+
+  if (currentQuestion === quizQuestions.length - 1) {
+    nextButton.textContent = "TERMINAR NIVEL 2";
+  } else {
+    nextButton.textContent = "SIGUIENTE";
+  }
+
+  nextButton.classList.add("visible");
+
+  // Bajar automáticamente para que el mensaje y el botón
+  // queden a la vista después de responder.
+  setTimeout(() => {
+    nextButton.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest"
+    });
+  }, 100);
+}
+
+function nextQuestion() {
+  if (!questionAnswered) return;
+
+  currentQuestion++;
+
+  if (currentQuestion >= quizQuestions.length) {
+    showScreen("quizCompleteScreen");
+    return;
+  }
+
+  renderQuestion();
+}
+
+/* CONEXIÓN ENTRE NIVELES */
+
+function continueGame() {
+  document.getElementById("introTitle").textContent = "NIVEL 2";
+
+  document.getElementById("introDescription").textContent =
+    "Ahora toca recordar algunos momentos de nuestra historia...";
+
+  showScreen("introScreen");
+
+  setTimeout(() => {
+    if (!document.getElementById("introScreen").classList.contains("active")) return;
+    startQuiz();
+  }, 2500);
+}
+
+function continueToLevel3() {
+  document.getElementById("introTitle").textContent = "NIVEL 3";
+
+  document.getElementById("introDescription").textContent =
+    "Un último reto nos espera...";
+
+  showScreen("introScreen");
+    setTimeout(() => {
+    if (!document.getElementById("introScreen").classList.contains("active")) return;
+    startMemory();
+  }, 2500);
+}
+
+/* EVITAR DESPLAZAMIENTO DURANTE EL JUEGO */
+
+document.addEventListener("touchmove", event => {
+  if (running) {
+    event.preventDefault();
+  }
+}, { passive: false });
+/* NIVEL 3: JUEGO MEMORY */
+
+const memoryPairs = [
+  {
+    emoji: "🐂",
+    message: "Este toro de peluche fue aquel que te conseguí en la feria del Corpus de Granada cuando llevábamos muy poquito tiempo de novios todavía, tras una pifiada muy vasta en la última vez que salimos a alguna fiesta, que fue en Las Cruces."
+  },
+  {
+    emoji: "🏠",
+    message: "En la residencia Riverside nos conocimos. Empecé dando la nota y casi la pifio desde el primer momento contigo por diferentes razones, entre que tú no te llegaste a fijar en mí y yo pues tuve otro objetivo. Pero al final fíjate cómo son las cosas que los dos terminamos juntos. De una pequeña amistad a una relación. Y que espero que con el tiempo sea bastante duradera."
+  },
+  {
+    emoji: "🎄",
+    message: "Esta fue nuestra última cita el día que fuimos a ver el alumbrado hace poco más de una semana. Y aunque sé que después la cosa ha ido un tanto regular, deseo que cuando volvamos a vernos volvamos a ser tan felices como fuimos aquel día. Y que vuelva a haber ese brillo tan bello de tus ojos al mirarme que tanto echo de menos."
+  }
+];
+
+let memoryCards = [];
+let firstMemoryCard = null;
+let secondMemoryCard = null;
+let memoryLocked = false;
+let memoryMatches = 0;
+
+function startMemory() {
+  memoryCards = [];
+
+  memoryPairs.forEach((pair, index) => {
+    memoryCards.push({ pair: index, emoji: pair.emoji });
+    memoryCards.push({ pair: index, emoji: pair.emoji });
+  });
+
+  memoryCards.sort(() => Math.random() - 0.5);
+
+  firstMemoryCard = null;
+  secondMemoryCard = null;
+  memoryLocked = false;
+  memoryMatches = 0;
+
+  document.getElementById("memoryMessage").classList.remove("visible");
+
+  const grid = document.getElementById("memoryGrid");
+  grid.innerHTML = "";
+
+  memoryCards.forEach((card, index) => {
+    const button = document.createElement("button");
+
+    button.className = "memory-card";
+    button.textContent = "✦";
+    button.dataset.index = index;
+
+    button.addEventListener("click", () => {
+      flipMemoryCard(button, card);
+    });
+
+    grid.appendChild(button);
+  });
+
+  showScreen("memoryScreen");
+}
+
+function flipMemoryCard(button, card) {
+  if (
+    memoryLocked ||
+    button.classList.contains("matched") ||
+    button.textContent !== "✦"
+  ) {
+    return;
+  }
+
+  button.textContent = card.emoji;
+
+  if (firstMemoryCard === null) {
+    firstMemoryCard = { button, card };
+    return;
+  }
+
+  secondMemoryCard = { button, card };
+  memoryLocked = true;
+
+  if (firstMemoryCard.card.pair === secondMemoryCard.card.pair) {
+    firstMemoryCard.button.classList.add("matched");
+    secondMemoryCard.button.classList.add("matched");
+
+    firstMemoryCard.button.disabled = true;
+    secondMemoryCard.button.disabled = true;
+
+    memoryMatches++;
+
+    showMemoryMessage(card.pair);
+  } else {
+    setTimeout(() => {
+      firstMemoryCard.button.textContent = "✦";
+      secondMemoryCard.button.textContent = "✦";
+
+      firstMemoryCard = null;
+      secondMemoryCard = null;
+      memoryLocked = false;
+    }, 900);
+  }
+}
+
+function showMemoryMessage(pairIndex) {
+  const messageBox = document.getElementById("memoryMessage");
+  const messageText = document.getElementById("memoryMessageText");
+
+  messageText.textContent = memoryPairs[pairIndex].message;
+  messageBox.classList.add("visible");
+}
+
+function continueMemory() {
+  document.getElementById("memoryMessage").classList.remove("visible");
+
+  firstMemoryCard = null;
+  secondMemoryCard = null;
+  memoryLocked = false;
+
+  if (memoryMatches === 3) {
+    showScreen("level4Screen");
+  }
+    }
+</script>
+</body>
+</html>
